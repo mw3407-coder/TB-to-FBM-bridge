@@ -50,11 +50,17 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "=https://typebot.io/api/v1/typebots/orbit-265-znwham7/startChat",
+        "url": "https://typebot.io/api/v1/typebots/orbit-265-znwham7/startChat",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"message\": \"={{$('Code in JavaScript1').item.json.messageText}}\"\n}\n",
-        "options": {}
+        "jsonBody": "={\n  \"message\": {\n    \"type\": \"text\",\n    \"text\": \"={{$('Code in JavaScript1').item.json.messageText}}\"\n  }\n}\n",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "httpHeaderAuth": {
+          "name": "Authorization",
+          "value": "Bearer YOUR_TYPEBOT_API_TOKEN_HERE"
+        }
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.3,
@@ -71,7 +77,7 @@
         "url": "https://graph.facebook.com/v18.0/me/messages?access_token={{$('Code in JavaScript1').item.json.pageAccessToken}}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"recipient\": {\n    \"id\": \"={{$('Code in JavaScript1').item.json.senderId}}\"\n  },\n  \"message\": {\n    \"text\": \"={{$('Call Typebot API').item.json.messages[0].content.richText[0].children[0].text}}\"\n  }\n}\n",
+        "jsonBody": "={\n  \"recipient\": {\n    \"id\": \"={{$('Code in JavaScript1').item.json.senderId}}\"\n  },\n  \"message\": {\n    \"text\": \"={{$('Call Typebot API').item.json.messages[0].content.richText}}\"\n  }\n}\n",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
