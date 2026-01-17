@@ -1,0 +1,204 @@
+{
+  "name": "Orbit 265",
+  "nodes": [
+    {
+      "parameters": {
+        "multipleMethods": true,
+        "path": "fa577b14-63ee-4b01-b230-0b3b8ed62e21",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -16,
+        16
+      ],
+      "id": "b58f8826-023d-44ac-b480-d05a6668f323",
+      "name": "Webhook",
+      "webhookId": "fa577b14-63ee-4b01-b230-0b3b8ed62e21"
+    },
+    {
+      "parameters": {
+        "jsCode": "const query = $input.item.json.query || {};\nconst body = $input.item.json.body || {};\n\nif (query['hub.mode'] === 'subscribe') {\n  if (query['hub.verify_token'] === 'orbit265verify') {\n    return [{ json: parseInt(query['hub.challenge']) }];\n  } else {\n    throw new Error('Invalid verify token');\n  }\n}\n\nconst PAGE_ACCESS_TOKEN = 'EAAeuTUo5Dm0BQTHnUiuG17TMGov2LR96FYQBEczEjKFQwFDyhmUKGjC2YNPNsaZA4XZCZAnsshRSHd8pEqfDnt01nouL4TE8OuLm5fzgXVZBGo0cP2jliPINCpmhYKUl2DT4tVL0Jd0XHlYc2mG0Alt5PsJmwZAWLsdtjRGmeRzI0guiWZBUMMD0u0jFaWreZAWn7oscOg7';\n\nconst senderId = body.entry?.[0]?.messaging?.[0]?.sender?.id;\nconst messageText = body.entry?.[0]?.messaging?.[0]?.message?.text;\n\nreturn [{\n  json: {\n    senderId: senderId,\n    messageText: messageText,\n    typebotId: 'cmj9l5n9e0007jr044znwham7',\n    pageAccessToken: PAGE_ACCESS_TOKEN,\n    body: 'EVENT_RECEIVED',\n    statusCode: 200\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        16
+      ],
+      "id": "9530104a-c1a1-4562-92f7-6f23ef55b246",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{$json.body}}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        880,
+        16
+      ],
+      "id": "dacea442-9540-4922-b7b7-2961badbfc7d",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://typebot.io/api/v1/typebots/orbit-265-znwham7/startChat",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"message\": \"={{$('Code in JavaScript1').item.json.messageText}}\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        432,
+        16
+      ],
+      "id": "78fb4a33-fb54-47dd-8286-30231fb747ce",
+      "name": "Call Typebot API"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v18.0/me/messages?access_token={{$('Code in JavaScript1').item.json.pageAccessToken}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"recipient\": {\n    \"id\": \"={{$('Code in JavaScript1').item.json.senderId}}\"\n  },\n  \"message\": {\n    \"text\": \"={{$('Call Typebot API').item.json.messages[0].content.richText[0].children[0].text}}\"\n  }\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        640,
+        16
+      ],
+      "id": "bc33f6c6-7e2b-4e7d-8838-79c8e625ff3c",
+      "name": "Send to Facebook"
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "ranae-auctionary-rylan.ngrok-free.dev",
+            "user-agent": "facebookexternalua",
+            "content-length": "310",
+            "accept": "*/*",
+            "accept-encoding": "deflate, gzip",
+            "content-type": "application/json",
+            "facebook-api-version": "v24.0",
+            "x-forwarded-for": "2a03:2880:ff:a::",
+            "x-forwarded-host": "ranae-auctionary-rylan.ngrok-free.dev",
+            "x-forwarded-proto": "https",
+            "x-hub-signature": "sha1=08e6c291f329f94be0d988a3ff9ac498162175ab",
+            "x-hub-signature-256": "sha256=7be5814d9d54f68b65b117cbb90adab47549ad18b849c00289c8adef237d8a03"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "object": "page",
+            "entry": [
+              {
+                "time": 1768595978330,
+                "id": "101566272349737",
+                "messaging": [
+                  {
+                    "sender": {
+                      "id": "5393187654135859"
+                    },
+                    "recipient": {
+                      "id": "101566272349737"
+                    },
+                    "timestamp": 1768595977697,
+                    "message": {
+                      "mid": "m_4I9uJRBqDvjCb8mMk5ZhWdqvywtxo-QWWXpFylHxbRcAo0B4Qb8bVxG_aLsU_og7hv9iI49P27RZQBslc-s2Tg",
+                      "text": "Test"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "webhookUrl": "http://localhost:5678/webhook/fa577b14-63ee-4b01-b230-0b3b8ed62e21",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0,
+          "input": 1
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Call Typebot API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Typebot API": {
+      "main": [
+        [
+          {
+            "node": "Send to Facebook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send to Facebook": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8502f29a-85ee-4f0c-acc4-09cd67a800b1",
+  "meta": {
+    "instanceId": "a125253130b611e206e274ce7003e3fafcb1f792c874fb17fec5a7169c1087ae"
+  },
+  "id": "EpuRBZwRnOwAHwMm",
+  "tags": []
+}
